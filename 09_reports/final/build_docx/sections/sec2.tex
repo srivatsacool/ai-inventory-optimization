@@ -12,7 +12,7 @@ the protocol; a teaching notebook (05a) sets out time-series vocabulary; then
 the model rungs run in order (baselines in 05b, exponential smoothing in 06,
 Croston specialists in 06c, ARIMA/SARIMA in 07, LSTM in 08). A subsequent
 hardening pass corrected calendar, validation, comparability, metric, and
-policy issues and froze the evidence; see section 2.14. Each
+policy issues and froze the evidence; see section 3.14. Each
 notebook's role in the report is recorded in the traceability matrix
 (\texttt{traceability/notebook\_traceability.csv}).
 
@@ -84,7 +84,7 @@ Smooth, Intermittent, Erratic/Variable, and Lumpy/Highly Intermittent, with an
 additional Moderate band; volume terciles provide a second axis. M5 archetype
 counts are 194 highly intermittent, 199 intermittent, 26 moderate, 80
 variable, and 1 smooth. The single smooth series is reported for completeness
-but supports no inference (section 7.6).
+but supports no inference (section 6.4).
 
 \begin{figure}[H]
 \centering
@@ -135,13 +135,13 @@ forecasts have no applicability to dense data. The LSTM is one global network
 per dataset with a 28-day lookback, per-series history-only scaling, and
 chronological per-series validation (rebuilt during hardening to remove
 overlapping-window leakage), seeded at 42. Full configurations are in
-appendix C.
+appendix B.
 
 \subsection{Forecast evaluation metrics}
 \label{sec:metrics}
 Headline accuracy is mean absolute error (MAE); the primary scale-free metric
 is MASE with seasonal period $m=7$ (the weekly retail rhythm shown in
-figure 7), whose denominator is the in-sample one-step seasonal-naive
+figure 3.5), whose denominator is the in-sample one-step seasonal-naive
 error computed on training data only. Validation and test data never enter
 the denominator. RMSE, RMSSE, WAPE, and sMAPE are reported alongside; no
 metric is selected after seeing results. Two conventions matter for
@@ -152,7 +152,7 @@ sMAPE are pooled ratios over each cell, because averaging per-series ratios
 allows a single near-zero-demand series to dominate the mean; model-level
 WAPE columns remain per-series means and were verified consistent across
 files. sMAPE is reported with its known distortions on near-zero demand
-documented. Definitions are formalized in appendix A.
+documented. Definitions are formalized in appendix C.
 
 \begin{figure}[H]
 \centering
@@ -185,8 +185,8 @@ overlapping estimation windows. They are repeated, dependent observations, not
 effective independent sample size. The paired tests were preregistered on
 this structure and remain the reported inference; series-level or
 block-bootstrap inference that respects the dependence explicitly is
-identified as a robustness extension in section 7.11. Methodological
-detail is in appendix B.
+identified as a robustness extension in section 6.6. Methodological
+detail is in appendix C.
 
 \subsection{Inventory policy}
 \label{sec:policy}

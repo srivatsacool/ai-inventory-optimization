@@ -97,7 +97,13 @@ p, span, div, label, li, h1, h2, h3, h4, .stMarkdown {
   color: #1E222A;
 }
 [data-testid="stSidebar"] { background: #EDE8DB; border-right: 1px solid #D8D2C4; }
-.block-container { max-width: 1560px; padding-top: 1.1rem; padding-bottom: 3rem; }
+.block-container {
+  max-width: 100% !important;
+  padding-left: clamp(1.2rem, 3vw, 3.5rem) !important;
+  padding-right: clamp(1.2rem, 3vw, 3.5rem) !important;
+  padding-top: 1.1rem;
+  padding-bottom: 3.5rem;
+}
 
 h1 { font-size: 34px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; color: #1E222A; }
 h2 { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; color: #1E222A; margin-top: 2.2rem; }
@@ -124,9 +130,9 @@ p, li, .stMarkdown { color: #4A505C; }
 
 /* ---------- hero + thesis statement ---------- */
 .lab-hero { margin: 2px 0 4px; }
-.lab-hero .sub { color: #4A505C; font-size: 15px; line-height: 1.55; max-width: 860px; }
-.lab-thesis { font-size: clamp(23px, 2.6vw, 31px); line-height: 1.32; font-weight: 600;
-  letter-spacing: -0.015em; color: #1E222A; max-width: 980px; margin: 14px 0 4px; }
+.lab-hero .sub { color: #4A505C; font-size: 15px; line-height: 1.55; max-width: 1100px; }
+.lab-thesis { font-size: clamp(23px, 2.6vw, 32px); line-height: 1.32; font-weight: 600;
+  letter-spacing: -0.015em; color: #1E222A; max-width: 1300px; margin: 14px 0 4px; }
 .lab-thesis b { color: #16181E; font-weight: 700; }
 .lab-thesis .num { font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
   font-weight: 600; letter-spacing: -0.02em; }
@@ -137,7 +143,7 @@ p, li, .stMarkdown { color: #4A505C; }
   color: #8A8D93; margin: 0 0 6px; }
 .lab-sec-title { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em;
   color: #1E222A; margin: 0; }
-.lab-sec-sub { font-size: 13px; color: #6A6E76; margin-top: 5px; max-width: 900px; }
+.lab-sec-sub { font-size: 13px; color: #6A6E76; margin-top: 5px; max-width: 1100px; }
 .rule { border: none; border-top: 1px solid #D8D2C4; margin: 12px 0 0; }
 
 /* ---------- evidence rail (flat mono rows, hairline rules) ---------- */
@@ -169,11 +175,11 @@ p, li, .stMarkdown { color: #4A505C; }
 .fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
   margin: 6px 0 2px; }
 .fig-title { font-size: 16px; font-weight: 650; color: #1E222A; }
-.fig-cap { font-size: 13px; line-height: 1.55; color: #6A6E76; margin: 8px 0 0; max-width: 920px; }
+.fig-cap { font-size: 13px; line-height: 1.55; color: #6A6E76; margin: 8px 0 0; max-width: 1200px; }
 
 /* ---------- insight (borderless + semantic left rule) ---------- */
 .insight { background: transparent; border: none; border-left: 2px solid #D8D2C4; border-radius: 0;
-  padding: 2px 0 2px 18px; margin: 18px 0; max-width: 960px; }
+  padding: 2px 0 2px 18px; margin: 18px 0; max-width: 1200px; }
 .insight.tone-frozen { border-left-color: #B08D3F; }
 .insight.tone-live { border-left-color: #4FA6D8; }
 .insight .w { font-size: 15px; line-height: 1.55; color: #1E222A; }
@@ -208,7 +214,7 @@ p, li, .stMarkdown { color: #4A505C; }
   color: #4A505C; background: #FAF8F4; border: 1px solid #D8D2C4; border-radius: 4px; padding: 2px 8px; margin: 2px 4px 2px 0; }
 
 /* ---------- scenario readout (experiment hero: one number, mono context) ---------- */
-.lab-scenario { margin: 2px 0 4px; max-width: 900px; }
+.lab-scenario { margin: 2px 0 4px; max-width: 1200px; }
 .lab-scenario .w { font-size: clamp(22px, 2.4vw, 29px); line-height: 1.3; font-weight: 600;
   letter-spacing: -0.015em; color: #1E222A; }
 .lab-scenario .w b { color: #16181E; font-weight: 700; }

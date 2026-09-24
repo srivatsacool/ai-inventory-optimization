@@ -1,5 +1,9 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AccuracyVsCost from '../components/charts/AccuracyVsCost.svelte';
+import CostBarChart from '../components/charts/CostBarChart.svelte';
+import PolicyWins from '../components/charts/PolicyWins.svelte';
+import chartsData from '../data/charts.json';
 
 // OVERVIEW merges the former HOME + RESEARCH FINDINGS + PAPER pages into one
 // page with anchored sections (nav dropdown: Thesis · Key Findings ·
@@ -103,6 +107,15 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
       </div>
     </div>
     <p class="cf-takeaway">The model that forecasts best does not necessarily produce the cheapest inventory decision.</p>
+    <div class="card" style="margin-top: 1.8rem; background: #FAF8F4;">
+      <AccuracyVsCost
+        client:visible
+        m5Forecast={chartsData.forecast.m5}
+        m5Inventory={chartsData.inventory.m5}
+        forecast={chartsData.forecast.store_item_demand}
+        inventory={chartsData.inventory.store_item_demand}
+      />
+    </div>
   </section>
 
   <section class="after-finding">
@@ -186,6 +199,22 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
 
       <section class="find-sec">
         <p class="label">07 · Results</p>
+        <div class="card" style="margin: 1.5rem 0; background: #FAF8F4;">
+          <CostBarChart
+            client:visible
+            data={chartsData.inventory.m5}
+            title="M5 (Intermittent demand) — Total Simulated Inventory Cost"
+            unit="cost (H=1 units)"
+          />
+        </div>
+        <div class="card" style="margin: 1.5rem 0; background: #FAF8F4;">
+          <CostBarChart
+            client:visible
+            data={chartsData.inventory.store_item_demand}
+            title="Store Item Demand (Smooth demand) — Total Simulated Inventory Cost"
+            unit="cost (H=1 units)"
+          />
+        </div>
         <table>
           <thead>
             <tr><th>Dataset</th><th>Forecast winner · MASE</th><th>Inventory winner · cost</th><th>Policy wins</th></tr>
@@ -268,6 +297,14 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
     <div class="prose">
       <p><strong>Walmart M5</strong> — sparse and intermittent (64.5% zero rate). <strong>Store Item Demand</strong> — dense, nearly every item sells every day (0.02%). A method that performs well in one environment may perform poorly in the other, so every claim is tested in both: 500 series each, 8 rolling origins, 28-day horizon, seed 42.</p>
       <p>Temporal split: train 2013-01-01 → 2015-10-31 (1,034 days) · validation 2015-11-01 → 2016-02-29 (121 days, incl. leap day) · test 2016-03-01 → 2016-05-22 (83 days). Common policy for all models: daily-review order-up-to with lost sales, L7 / 95% / H=1 / P=5.</p>
+    </div>
+    <div class="card" style="margin: 1.6rem 0; background: #FAF8F4;">
+      <PolicyWins
+        client:visible
+        m5Wins={chartsData.sensitivityWins.m5}
+        storeWins={chartsData.sensitivityWins.store_item_demand}
+        totalPolicies={27}
+      />
     </div>
     <div class="stats-grid">
       <div class="card stat">

@@ -13,7 +13,7 @@ SARIMA-full500 (1.055), Seasonal Naive (1.183), and Moving Average (1.191),
 with Naive (1.971) and TES (2.111) at the upper end. MASE below 1.0 indicates
 improvement over the training-period seasonal-naive benchmark, which only
 Store LSTM achieves. The tight M5 cluster requires formal testing to rank
-internally (section 4.5).
+internally (section 4.7.1).
 
 \begin{figure}[H]
 \centering
@@ -61,14 +61,14 @@ TES & 1.92 & 4.39 & 2.60 & 1.85 & 1.50 & 116.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\textit{Note:} the M5 ARIMA row is a hybrid evaluation combining 3,094 fitted ARIMA forecasts with 906 Naive fallback forecasts triggered by the documented greater-than-85\%-zero-demand pre-check (see section 4.13).
+\noindent\textit{Note:} the M5 ARIMA row is a hybrid evaluation combining 3,094 fitted ARIMA forecasts with 906 Naive fallback forecasts triggered by the documented greater-than-85\%-zero-demand pre-check (see section 5.1).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{01_comparison_MAE.png}
 \caption{Full-ladder MAE comparison including LSTM (hardened run). The M5
 cluster near 1.0 and Store's LSTM-led spread are both visible; exact boards
-are tables 3 and 4. Source: notebook 08.}
+are tables 4.1 and 4.2. Source: notebook 08.}
 \label{fig:mae-ladder}
 \end{figure}
 \begin{figure}[H]
@@ -126,7 +126,7 @@ replacing the subset-based panels. Deterministic rebuild (F-NEW-02).}
 \subsection{Statistical significance vs.\ practical significance}
 \label{sec:sig-vs-pract}
 With 112,000 paired errors per comparison, tests have high power to detect
-small differences, so table 5 reports effect sizes alongside
+small differences, so table 4.3 reports effect sizes alongside
 $p$-values. Two rows illustrate why. M5 LSTM versus TSB: $d_z \approx -0.031$
 with Holm-adjusted $p \approx 2\times10^{-10}$. The difference is significant
 in the formal sense and negligible in absolute terms (two hundredths of an
@@ -136,7 +136,7 @@ two MAE units. The same significance label covers a tenfold difference in
 magnitude. A $p$-value addresses whether models differ; $d_z$, the
 rank-biserial $r$, and the bootstrap interval address whether the difference
 matters. The full 91-pair table is appendix F; formal methodology is in
-appendix B.
+appendix C.
 
 \begin{table}[H]
 \centering
@@ -174,13 +174,13 @@ at $n=112{,}000$.
 
 \subsection{Inventory evaluation framework}
 \label{sec:inv-frame}
-The shared engine from section 2.10 supplies the decision treatment:
+The shared engine from section 3.11 supplies the decision treatment:
 every forecast drives the same daily-review order-up-to policy ($L=7$, 95\%
 target, $H=1$, $P=5$) with lost sales, where total cost equals holding plus
 stockout cost. Rankings below are total cost under that policy; service
 level, average inventory, and reorder frequency record how each cost was
 composed. Sensitivity of rankings to the policy itself is tested separately
-in sections 4.16 and 4.17.
+in sections 4.13.1 and 4.13.
 
 \subsection{M5 inventory results}
 \label{sec:m5-inv}
@@ -229,12 +229,12 @@ highest stockout component (1,905.74) at 43.2\% service; DES and TES carry
 high inventory (76.07 and 88.77) while still incurring mid-range stockouts.
 Moving Average is comparatively balanced: moderate stock (45.58), a low
 stockout frequency (10.72, fourth-lowest), and no extreme in either column. This ranking
-holds under the default policy and is conditional on it; section 4.16
+holds under the default policy and is conditional on it; section 4.13.1
 tests its stability and must be read alongside any citation of this table.
 
 \begin{table}[H]
 \centering
-\caption{Store inventory ranking under the shared policy. Bold: best. Stability across policies is tested in section 4.16.}
+\caption{Store inventory ranking under the shared policy. Bold: best. Stability across policies is tested in section 4.13.1.}
 \label{tab:storeinv}
 \begin{tabular}{lccccc}
 \toprule
@@ -266,7 +266,7 @@ simulation (notebook inventory layer).}
 \includegraphics[width=0.95\textwidth]{02_service_level_comparison.png}
 \caption{Service level by model: Croston highest on M5 (93.9\%); all models
 record lower service on Store demand (43--74\%), reflecting denser,
-higher-volume exposure. Same source as figure 15.}
+higher-volume exposure. Same source as figure 4.8.}
 \label{fig:service}
 \end{figure}
 \begin{figure}[H]
@@ -274,14 +274,14 @@ higher-volume exposure. Same source as figure 15.}
 \includegraphics[width=0.95\textwidth]{03_cost_breakdown_stacked.png}
 \caption{Holding versus stockout composition. Naive's Store cost is almost
 entirely stockout; DES and TES costs are holding-heavy on both datasets.
-Same source as figure 15.}
+Same source as figure 4.8.}
 \label{fig:costsplit}
 \end{figure}
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{04_inventory_levels_by_model.png}
 \caption{Average inventory and reorder frequency: DES and TES carry roughly
-double the stock of the leading methods. Same source as figure 15.}
+double the stock of the leading methods. Same source as figure 4.8.}
 \label{fig:invlevels}
 \end{figure}
 
@@ -304,7 +304,7 @@ symmetric criterion; the inventory objective is not.
 \includegraphics[width=0.9\textwidth]{05_forecast_vs_inventory_scatter.png}
 \caption{Forecast error versus inventory cost per model. M5: lower error
 accompanies lower cost. Store: LSTM records the lowest error but
-mid-ranking cost. Same source as figure 15.}
+mid-ranking cost. Same source as figure 4.8.}
 \label{fig:scatter}
 \end{figure}
 
@@ -349,7 +349,7 @@ Moderate demand (2.634). TES records the highest error in every archetype,
 including the smoother shapes its trend-seasonality specification might be
 expected to fit. The Smooth column rests on a single series (LSTM nominally
 lowest at forecast MAE 2.358) and is shown for completeness without
-supporting conclusions. Inventory cost by archetype (figure 25)
+supporting conclusions. Inventory cost by archetype (figure 5.4)
 distributes the lowest cost across methods: LSTM in Highly Intermittent
 (64.52) and Intermittent (147.94), Moving Average in Variable (285.93), and
 SBA in Moderate (383.59). No single method records the lowest cost in every
@@ -368,7 +368,7 @@ archetype layer).}
 \includegraphics[width=0.95\textwidth]{wape_by_archetype.png}
 \caption{M5 pooled WAPE by archetype: the ratio-of-sums construction prevents
 near-zero series from dominating the mean. Same source as
-figure 22.}
+figure 5.1.}
 \label{fig:arch-wape}
 \end{figure}
 \begin{figure}[H]
@@ -383,7 +383,7 @@ sparsest, consistent with the 22.65\% fallback rate. Source: notebook 07.}
 \includegraphics[width=0.9\textwidth]{06_cost_by_archetype_m5.png}
 \caption{M5 inventory cost by archetype: lowest cost by method and shape
 (LSTM on sparse shapes; Moving Average on Variable; SBA on Moderate). Same
-source as figure 15.}
+source as figure 4.8.}
 \label{fig:arch-cost}
 \end{figure}
 
@@ -409,7 +409,7 @@ cleanly (4,000 of 4,000 fits, zero fallbacks) yet ranks sixth on both boards
 (MASE 1.452; cost 2,320.87), indicating that linear memory contributes little
 where weekly structure dominates. On sparse M5 data, 906 of 4,000 estimations
 (22.65\%) trigger the greater-than-85\%-zero pre-check and defer to Naive,
-concentrated in Highly Intermittent series (figure 24); there are
+concentrated in Highly Intermittent series (figure 5.3); there are
 zero optimizer failures, so every non-skipped estimation converges. The
 pre-check is a specified guardrail rather than an estimation failure, and its
 asymmetry (22.65\% against 0\%) measures how demand structure conditions
@@ -442,7 +442,7 @@ with demand structure and cost asymmetry.
 
 \subsection{Robustness across inventory policies}
 \label{sec:robust}
-\Cref{tab:robust} with figures 26 and 27 summarizes
+\Cref{tab:robust} with figures 4.15 and 4.16 summarizes
 stability. M5: LSTM ranks first in 25 of 27 policies. Its two defeats, both
 to SES, occur in one region: short lead time ($L=3$) with high stockout
 penalty ($P=10$), where SES's conservative level-tracking incurs less
@@ -476,7 +476,7 @@ SES cells in the short-lead, high-penalty corner. Source: sensitivity layer.}
 \centering
 \includegraphics[width=0.9\textwidth]{rank_heatmap_store_item_demand.png}
 \caption{Store rank heatmap: lowest cost moves across four models as the
-policy varies. Same source as figure 26.}
+policy varies. Same source as figure 4.15.}
 \label{fig:heat-store}
 \end{figure}
 \begin{figure}[H]
@@ -531,10 +531,10 @@ simplest benchmark, wins 6 Store policies. (4) Seasonal Naive is the
 third-lowest-cost Store inventory input. (5) The LSTM trails a moving average
 on Store inventory cost. (6) Archetype-level WAPE and sMAPE required pooled
 construction because per-series averaging is unstable on near-zero-demand
-series; see section 2.8 for the correction and its rationale. (7) MA
+series; see section 3.9 for the correction and its rationale. (7) MA
 versus SES on M5 is indistinguishable for practical purposes despite
 $n=112{,}000$ paired errors (subject to the dependence qualification in
-section 2.9).
+section 3.10).
 
 \subsection{Consolidated findings and hypothesis verdicts}
 \label{sec:verdicts}

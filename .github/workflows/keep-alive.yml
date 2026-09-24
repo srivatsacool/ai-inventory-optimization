@@ -1,0 +1,37 @@
+name: Streamlit Keep-Alive Worker
+
+on:
+  schedule:
+    # Runs every 6 hours (00:00, 06:00, 12:00, 18:00 UTC) to keep the Streamlit app active
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    # Allows manual trigger at any time from GitHub Actions UI
+
+concurrency:
+  group: keep-alive
+  cancel-in-progress: true
+
+jobs:
+  ping-app:
+    name: Ping Streamlit Application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ping Streamlit App & Check Health
+        env:
+          STREAMLIT_APP_URL: "https://ai-inventory-optimization-buildsrivatsa.streamlit.app"
+          STREAMLIT_COOKIE: ${{ secrets.STREAMLIT_COOKIE }}
+        run: |
+          python scripts/keep_alive.py --retries 3 --timeout 25 --json
+
+      - name: Prevent GitHub Workflow Inactivity Auto-Disable
+        uses: gautamkrishnar/keepalive-workflow@v1
+        with:
+          commit_message: "Automated workflow keepalive [skip ci]"

@@ -3,7 +3,7 @@
 \label{sec:models}
 Each subsection states what the method assumes, how it was configured in this
 study, and what comparison it supports. Textbook derivations are omitted;
-implementation truth is in appendix C.
+implementation truth is in appendix B.
 
 \subsection{Naive}
 \label{sec:m-naive}
@@ -16,7 +16,7 @@ indication that accuracy and cost can diverge.
 \subsection{Seasonal Naive}
 \label{sec:m-snaive}
 Seasonal Naive repeats the same weekday from the preceding week, the cheapest
-use of retail's weekly rhythm (figure 7). The implementation repeats
+use of retail's weekly rhythm (figure 3.5). The implementation repeats
 only the last seven observed values; an earlier version that reached beyond
 the seasonal window was identified and corrected during hardening. It serves
 as the seasonal reference run in every phase. Despite middling accuracy, it is
@@ -74,7 +74,7 @@ overfitting-prone and computationally out of scope. Series with more than 85\%
 zeros skip estimation and fall back to Naive rather than fitting noise. ARIMA
 is the linear-memory representative: mid-range accuracy on both datasets (M5
 MASE 1.51; Store 1.45) with a marked feasibility asymmetry discussed in
-section 4.13 (22.65\% pre-check fallback on sparse M5 demand against
+section 5.1 (22.65\% pre-check fallback on sparse M5 demand against
 zero fallbacks on dense Store demand).
 
 \subsection{SARIMA}
@@ -98,7 +98,7 @@ per-series validation rebuilt during hardening to remove overlapping-window
 leakage, seed 42), it tests whether pooled cross-series learning outperforms
 per-series statistics. Within the evaluated model set it records the lowest
 forecast error on both datasets and the lowest M5 inventory cost, but ranks
-fourth on Store inventory cost; section 4.12 examines this split in
+fourth on Store inventory cost; section 5.1 examines this split in
 detail.
 
 \begin{figure}[H]
@@ -145,7 +145,7 @@ value follows is resolved empirically in section 4.
 
 \begin{table}[H]
 \centering
-\caption{Model taxonomy: purpose, scope, and comparative role. Full configurations in appendix C.}
+\caption{Model taxonomy: purpose, scope, and comparative role. Full configurations in appendix B.}
 \label{tab:taxonomy}
 \begin{tabular}{llll}
 \toprule

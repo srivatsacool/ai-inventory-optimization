@@ -1,10 +1,14 @@
-% Master source of the final public research report.
-% Compile: pdflatex report && bibtex report && pdflatex report && pdflatex report
+% Master source of the final public research report -- SIRP edition.
+% Structure: SIRP format (front matter, Chapters 1-6, References, Annexures A-J)
+% per 09_reports/RBA90 Srivatsa Gorti SIRP.docx conventions.
+% Content: moved verbatim from the evidence-frozen sections (see SIRP_restructure_audit.md).
 % Evidence freeze: HEAD edb42ad. Number sheet: data/final_number_sheet.csv.
-\documentclass[11pt,a4paper]{article}
+% Compile: pdflatex report && bibtex report && pdflatex report && pdflatex report
+\documentclass[11pt,a4paper]{report}
 
-\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
-\usepackage{lmodern}
+\usepackage[top=2.3cm,bottom=2.1cm,left=2.3cm,right=2.3cm]{geometry}
+\usepackage{carlito}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb}
@@ -19,42 +23,117 @@
 \setlist[itemize]{leftmargin=*,itemsep=2pt}
 \setlist[enumerate]{leftmargin=*,itemsep=2pt}
 \usepackage{float}
+\usepackage[htt]{hyphenat}
+\usepackage{titlesec}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage{makeidx}
+\makeindex
+
+% SIRP heading conventions: H1 20pt bold uppercase, H2 14pt bold, H3 11.5pt bold
+\newif\ifinappendix
+\titleformat{\chapter}[block]
+  {\bfseries\fontsize{20}{24}\selectfont}
+  {\ifinappendix ANNEXURE \thechapter\else CHAPTER \thechapter\fi --- }{0.3em}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\bfseries\fontsize{11.5}{14}\selectfont}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\crefname{chapter}{Chapter}{Chapters}
+\Crefname{chapter}{Chapter}{Chapters}
+\crefname{section}{Section}{Sections}
+\Crefname{section}{Section}{Sections}
+\crefname{subsection}{Section}{Sections}
+\Crefname{subsection}{Section}{Sections}
+\crefname{subsubsection}{Section}{Sections}
+\Crefname{subsubsection}{Section}{Sections}
+\crefname{figure}{Figure}{Figures}
+\Crefname{figure}{Figure}{Figures}
+\crefname{table}{Table}{Tables}
+\Crefname{table}{Table}{Tables}
+\crefname{equation}{Equation}{Equations}
+\Crefname{equation}{Equation}{Equations}
 
 \graphicspath{{figures/}}
 \setlength{\parskip}{4pt}
 \setlength{\parindent}{0pt}
-
-\title{From Forecasts to Shelf Decisions:\\Evaluating AI-Based Inventory Optimization from Traditional Methods to Neural Forecasting}
-\author{AI Inventory Optimization Research Project\\\small Evidence freeze: \texttt{edb42ad} \enspace\textbar\enspace Publication correction freeze: \texttt{8802da1}}
-\date{September 2026}
+\setlength{\emergencystretch}{3em}
 
 \begin{document}
-\maketitle
+
+% ---------- Title page (SIRP cover) ----------
+\begin{titlepage}
 \thispagestyle{empty}
+\centering
+{\large S.~P.~Mandali's}\\[2pt]
+{\Large\bfseries PRIN.~L.~N.~WELINGKAR INSTITUTE OF MANAGEMENT DEVELOPMENT \& RESEARCH (PGDM)}\\[18pt]
+{\large\bfseries SUMMER INTERNSHIP RESEARCH PROJECT (SIRP) REPORT}\\[14pt]
+{\large ON}\\[10pt]
+{\Large\bfseries FROM FORECASTS TO SHELF DECISIONS}\\[6pt]
+{\large Evaluating AI-Based Inventory Optimization from Traditional Methods to Neural Forecasting}\\[24pt]
+\begin{flushright}
+\begin{tabular}{l}
+\textbf{Submitted by}\\
+G V L N SRIVATSA\\
+PGDM -- Research and Business Analytics (2025--27)\\
+Roll No.: RBA90
+\end{tabular}
+\end{flushright}
+\vspace{10pt}
+\begin{flushright}
+\begin{tabular}{l}
+\textbf{Under the Guidance of}\\
+Dr.~Sangeeta Rajesh\\
+Internal Faculty Mentor\\
+Prin.~L.~N.~Welingkar Institute of Management Development \& Research (WeSchool), Mumbai
+\end{tabular}
+\end{flushright}
+\vfill
+{\large Mumbai, September 2026}
+\end{titlepage}
 
-\input{sections/front}
+% ---------- Front matter (roman pagination) ----------
+\pagenumbering{roman}
+\input{sections/frontmatter}
+
+\clearpage
+\addcontentsline{toc}{chapter}{Table of Contents}
 \tableofcontents
-\newpage
+\clearpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+\clearpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
 
-\input{sections/sec1}
-\input{sections/sec2}
-\input{sections/sec3}
-\input{sections/sec4}
-\input{sections/sec5}
-\input{sections/sec6}
-\input{sections/sec7}
-\input{sections/sec8}
+\input{sections/frontmatter2}
 
-\appendix
-\input{appendix/appA_D}
-\input{appendix/appE_H}
-\input{appendix/appI_L}
+% ---------- Body (arabic pagination) ----------
+\clearpage
+\pagenumbering{arabic}
+
+\input{sections/ch1}
+\input{sections/ch2}
+\input{sections/ch3}
+\input{sections/ch4}
+\input{sections/ch5}
+\input{sections/ch6}
+
+% ---------- Annexures A-J ----------
+\input{appendix/annexures}
+\inappendixfalse
 
 \bibliographystyle{plainnat}
 \bibliography{bibliography/refs}
+
+% ---------- Index (SIRP back-of-book index) ----------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Index}
+\printindex
 
 \end{document}

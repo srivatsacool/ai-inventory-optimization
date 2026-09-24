@@ -1,9 +1,5 @@
 ---
-// LabEmbed — the single Streamlit integration boundary for the /lab surface.
-// Contract: configurable URL, embed chrome, honest fallback.
-// Never renders a fake lab: with no configured URL it shows the fallback only.
-// Optional envLabel/envSub render the dark "experiment environment" header
-// that makes the transition into the dark Streamlit app feel intentional.
+// LabEmbed — Streamlit integration boundary with widescreen & full-page theater mode.
 interface Props {
   streamlitUrl: string;
   title?: string;
@@ -16,25 +12,43 @@ const {
   title = 'Interactive Research Laboratory',
   envLabel,
   envSub,
-  fullScreen = false,
+  fullScreen = true,
 } = Astro.props;
 const src = streamlitUrl ? `${streamlitUrl}?embed=true&toolbarMode=minimal` : '';
-const hasEnv = Boolean(envLabel) && !fullScreen;
-const embedClass = fullScreen ? 'frame fullscreen' : hasEnv ? 'frame' : undefined;
+const hasEnv = Boolean(envLabel);
 ---
-<div class:list={['labembed', { fullscreen: fullScreen }]}>
-  {hasEnv && (
-    <div class="env" aria-label="Experiment environment">
-      <p class="env-label">{envLabel}</p>
-      {envSub && <p class="env-sub">{envSub}</p>}
+<div id="labembed-container" class:list={['labembed', { widescreen: fullScreen }]}>
+  <div class="labembed-toolbar">
+    <div class="toolbar-status">
+      <span class="status-dot"></span>
+      <span class="status-text">Interactive Laboratory · Live Sandbox</span>
+      {envLabel && <span class="env-chip">{envLabel}</span>}
     </div>
-  )}
+    <div class="toolbar-actions">
+      <button id="toggle-fullscreen-btn" class="tool-btn" type="button" title="Toggle Full Page Wide Screen">
+        <span class="btn-icon">⛶</span> Full Page Mode
+      </button>
+      {streamlitUrl && (
+        <a class="tool-btn link-btn" href={streamlitUrl} target="_blank" rel="noopener noreferrer" title="Open Streamlit app directly">
+          Standalone ↗
+        </a>
+      )}
+    </div>
+  </div>
+
+  <div class="theater-banner">
+    <span class="theater-label">Full Page Theater Mode</span>
+    <button id="close-fullscreen-btn" class="theater-exit-btn" type="button">
+      ✕ Exit Full Page (Esc)
+    </button>
+  </div>
+
   {src ? (
     <iframe
       src={src}
       title={title}
       loading="lazy"
-      class={embedClass}
+      class="lab-frame"
       allow="clipboard-read; clipboard-write"
       referrerpolicy="no-referrer"
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
@@ -44,7 +58,7 @@ const embedClass = fullScreen ? 'frame fullscreen' : hasEnv ? 'frame' : undefine
       <p class="label">Lab deployment pending</p>
       <p>
         The interactive laboratory runs as an independent Streamlit application.
-        Its hosting URL is not configured yet, so there is nothing to embed.
+        Its hosting URL is not configured yet.
       </p>
       <p>
         Configure <code>ASTRO_STREAMLIT_URL</code> (see
@@ -53,67 +67,183 @@ const embedClass = fullScreen ? 'frame fullscreen' : hasEnv ? 'frame' : undefine
       </p>
     </div>
   )}
-  {!fullScreen && (
-    <p class="labembed-note">
-      <a href={streamlitUrl || '/lab'} target={streamlitUrl ? '_blank' : undefined} rel={streamlitUrl ? 'noopener' : undefined}>
-        Open Research Lab in a new tab
-      </a>
-      {src && ' — the lab is an independent application mounted inside this page.'}
-    </p>
-  )}
 </div>
+
+<script>
+  const toggleBtn = document.getElementById('toggle-fullscreen-btn');
+  const closeBtn = document.getElementById('close-fullscreen-btn');
+  const container = document.getElementById('labembed-container');
+
+  function setTheater(active: boolean) {
+    if (!container) return;
+    if (active) {
+      container.classList.add('is-theater');
+      document.body.style.overflow = 'hidden';
+    } else {
+      container.classList.remove('is-theater');
+      document.body.style.overflow = '';
+    }
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isNow = !container?.classList.contains('is-theater');
+    setTheater(isNow);
+  });
+
+  closeBtn?.addEventListener('click', () => setTheater(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && container?.classList.contains('is-theater')) {
+      setTheater(false);
+    }
+  });
+</script>
+
 <style>
-  .labembed iframe {
+  .labembed {
     width: 100%;
-    height: calc(100vh - 220px);
-    min-height: 640px;
+    margin: 1rem 0;
+    position: relative;
+  }
+  .labembed-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    background: #FAF8F4;
     border: 1px solid var(--line);
-    border-radius: var(--radius);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .toolbar-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--stat, #27757a);
+    box-shadow: 0 0 0 2px rgba(39, 117, 122, 0.2);
+  }
+  .env-chip {
+    font-family: var(--font-label);
+    font-size: 0.68rem;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #EDE8DB;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .tool-btn {
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--trad);
     background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
-  /* With the environment header above, the frame loses its top chrome */
-  /* and the two read as a single dark-lab unit. */
-  .labembed iframe.frame {
-    border-top: none;
+  .tool-btn:hover {
+    background: #F3EFE6;
+    border-color: var(--line-strong, #C4BBA8);
+  }
+  .theater-banner {
+    display: none;
+  }
+
+  /* Embedded iframe styling */
+  .lab-frame {
+    width: 100%;
+    height: calc(100vh - 200px);
+    min-height: 700px;
+    border: 1px solid var(--line);
     border-radius: 0 0 var(--radius) var(--radius);
+    background: #F3EFE6;
+    display: block;
   }
-  /* Fullscreen mode: full-bleed, edge to edge, viewport height, no chrome. */
-  .labembed.fullscreen {
+
+  /* Full-Page Theater Mode (Overlay taking full screen) */
+  .labembed.is-theater {
+    position: fixed;
+    inset: 0;
     width: 100vw;
-    margin-left: calc(50% - 50vw);
+    height: 100vh;
+    z-index: 99999;
+    background: #F3EFE6;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
   }
-  .labembed iframe.fullscreen {
-    height: calc(100vh - 132px);
-    min-height: 560px;
+  .labembed.is-theater .labembed-toolbar {
+    display: none;
+  }
+  .labembed.is-theater .theater-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    background: #FAF8F4;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-label);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+  .theater-exit-btn {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FAF8F4;
+    background: var(--trad, #35618A);
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem 0.85rem;
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .theater-exit-btn:hover {
+    background: #274868;
+  }
+  .labembed.is-theater .lab-frame {
+    flex: 1;
+    height: calc(100vh - 44px);
+    min-height: 0;
     border: none;
     border-radius: 0;
-    background: #faf8f4;
   }
-  .env {
-      background: var(--lab-bg);
-      color: var(--paper);
-      border-radius: var(--radius) var(--radius) 0 0;
-      padding: 0.85rem 1.25rem 0.7rem;
+
+  @media (max-width: 48rem) {
+    .lab-frame {
+      height: calc(100vh - 220px);
+      min-height: 540px;
     }
-    .env-label {
-      margin: 0;
-      font-family: var(--font-label);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(244, 244, 241, 0.62);
+    .labembed-toolbar {
+      padding: 0.5rem 0.75rem;
     }
-    .env-sub {
-      margin: 0.35rem 0 0;
-      font-family: var(--font-label);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--paper);
-    }
-  .labembed-note { font-size: 0.85rem; color: var(--ink-mute); }
-  @media (max-width: 40rem) {
-    .labembed iframe { height: calc(100vh - 180px); min-height: 520px; }
-    .labembed iframe.fullscreen { height: calc(100vh - 108px); min-height: 480px; }
   }
 </style>

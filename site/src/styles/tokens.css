@@ -22,6 +22,20 @@
   --dur-med: 320ms;
   --dur-reveal: 700ms;
   --measure: 68ch;
+
+  /* 12-Model Data Palette (MASTER.md Section 2) */
+  --m-naive: #9D4EDD;
+  --m-snaive: #C77DFF;
+  --m-ma: #2A9D8F;
+  --m-ses: #43AA8B;
+  --m-des: #577590;
+  --m-tes: #35618A;
+  --m-arima: #E76F51;
+  --m-sarima: #F4A261;
+  --m-croston: #E9C46A;
+  --m-sba: #BC6C25;
+  --m-tsb: #6D597A;
+  --m-lstm: #D1495B;
 }
 @media (min-width: 48rem) { :root { --measure: 72ch; } }
 
@@ -74,4 +88,39 @@ footer.site-footer {
 @media (max-width: 40rem) {
   .site-nav { gap: 1rem; }
   main { padding-top: 1.25rem; }
+}
+
+/* Accessibility: skip link and focus visible (WCAG AA & MASTER.md) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--trad);
+  color: #FAF8F4;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 2px solid var(--trad);
+  outline-offset: 2px;
+}
+
+/* Widescreen / Full-width layout support */
+main.main-fullwidth {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem clamp(1rem, 2.5vw, 3rem) 4rem;
+}
+.site-nav.fullwidth, footer.site-footer.fullwidth {
+  max-width: 100%;
+  padding-left: clamp(1rem, 2.5vw, 3rem);
+  padding-right: clamp(1rem, 2.5vw, 3rem);
 }

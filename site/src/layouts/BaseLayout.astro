@@ -5,16 +5,17 @@ interface Props {
   title: string;
   section: 'overview' | 'lab' | 'research';
   description?: string;
+  fullWidth?: boolean;
 }
-const { title, section, description } = Astro.props;
+const { title, section, description, fullWidth = false } = Astro.props;
 const fullTitle = `${title} — AI Inventory Optimization`;
 
-// Overview dropdown submenu — anchors into the merged Overview page.
+// Overview dropdown submenu — absolute anchors into the merged Overview page.
 const OVERVIEW_MENU = [
-  ['#thesis', 'Thesis'],
-  ['#findings', 'Key Findings'],
-  ['#methodology', 'Methodology'],
-  ['#paper', 'Paper'],
+  ['/#thesis', 'Thesis'],
+  ['/#findings', 'Key Findings'],
+  ['/#methodology', 'Methodology'],
+  ['/#paper', 'Paper'],
 ];
 ---
 <!doctype html>
@@ -26,7 +27,8 @@ const OVERVIEW_MENU = [
     <title>{fullTitle}</title>
   </head>
   <body>
-    <nav class="site-nav" aria-label="Primary">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav class:list={['site-nav', { fullwidth: fullWidth }]} aria-label="Primary">
       <a class="brand" href="/">AI Inventory Optimization</a>
       <details class="drop" open={section === 'overview' ? true : undefined}>
         <summary class="navlink" aria-haspopup="true" aria-current={section === 'overview' ? 'page' : undefined}>
@@ -43,10 +45,10 @@ const OVERVIEW_MENU = [
       <a class="navlink" href="/lab" aria-current={section === 'lab' ? 'page' : undefined}>LAB</a>
       <a class="navlink" href="/research" aria-current={section === 'research' ? 'page' : undefined}>RESEARCH</a>
     </nav>
-    <main>
+    <main id="main-content" class:list={[{ 'main-fullwidth': fullWidth }]}>
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class:list={['site-footer', { fullwidth: fullWidth }]}>
       AI Inventory Optimization — publication overview, interactive laboratory, research findings, and paper reader.
       Frozen evidence · tag v1.0-evidence-freeze.
     </footer>

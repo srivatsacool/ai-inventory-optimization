@@ -7,6 +7,7 @@ import { STREAMLIT_URL } from '../config.mjs';
   title="Lab"
   section="lab"
   description="Interactive AI Inventory Optimization Lab — from forecasts to shelf decisions. Change demand, run the model ladder, simulate inventory, and see how the winner changes."
+  fullWidth
 >
   <div class="lab-head">
     <p class="label">Interactive / experimental · sandbox results, frozen evidence untouched</p>
@@ -44,24 +45,24 @@ import { STREAMLIT_URL } from '../config.mjs';
   </div>
 </BaseLayout>
 <style>
-  .lab-head { margin-bottom: 1.2rem; }
-  .lab-head h1 { margin: 0.2rem 0 0.4rem; }
-  .lab-lede { max-width: 52rem; color: var(--ink-soft); margin: 0; }
+  .lab-head { margin-bottom: 1.4rem; }
+  .lab-head h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
+  .lab-lede { max-width: 64rem; color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
 
-  .below { margin-top: 2.8rem; }
-  .interpret-lead { font-size: 1.08rem; font-weight: 600; color: var(--ink-soft); }
-  .interpret-note { color: var(--ink-mute); font-size: 0.9rem; }
+  .below { margin-top: 3rem; max-width: 64rem; }
+  .interpret-lead { font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); }
+  .interpret-note { color: var(--ink-mute); font-size: 0.92rem; }
 
   .cta-btn {
     display: inline-block;
-    margin-top: 0.6rem;
+    margin-top: 0.8rem;
     font-family: var(--font-label);
     font-size: 0.78rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--trad);
-    padding: 0.55rem 1rem;
+    padding: 0.55rem 1.1rem;
     border: 1px solid var(--trad);
     border-radius: var(--radius);
     transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
@@ -69,16 +70,17 @@ import { STREAMLIT_URL } from '../config.mjs';
   .cta-btn:hover { background: var(--trad); color: var(--paper); }
 
   .connect {
-    margin: 2.8rem 0 0;
-    padding: 1.6rem 1.5rem;
+    margin: 3rem 0 0;
+    padding: 2rem;
     text-align: center;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: #fbfbfa;
+    background: #FAF8F4;
+    max-width: 64rem;
   }
   .connect-q {
     margin: 0 0 0.8rem;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 600;
     color: var(--ink-soft);
   }
