@@ -66,34 +66,39 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
   section="overview"
   description="AI Inventory Optimization — forecasting accuracy does not necessarily translate into the lowest inventory cost. 12 models, M5 and Store, forecast to shelf decision."
 >
-  <header class="hero">
-      <div class="hero-grid">
-        <div class="hero-main">
-          <p class="label">Research publication · v1.0 · SIRP / 2026</p>
-          <h1>AI Inventory Optimization</h1>
-          <p class="hero-sub">Forecasting accuracy does not necessarily translate into the lowest inventory cost.</p>
-          <p class="hero-desc">A research study comparing 12 forecasting models across M5 and Store demand datasets — from traditional methods to neural approaches.</p>
-          <div class="hero-ctas">
-            <a class="cta-btn primary" href="/lab">Explore the Lab →</a>
-            <a class="cta-btn" href="/research">Read the research →</a>
-            <a class="cta-text" href="#paper">Read the paper →</a>
-          </div>
-        </div>
-        <aside class="hero-flow" aria-label="The chain from forecast to cost">
-          <p class="flow-kicker">Forecast → Cost</p>
-          <ol class="flow">
-            <li><span class="flow-node">Forecast</span></li>
-            <li><span class="flow-node">Model choice</span></li>
-            <li><span class="flow-node">Inventory policy</span></li>
-            <li><span class="flow-node flow-end">Cost</span></li>
-          </ol>
-        </aside>
+  <header class="hero hero-centered">
+    <div class="hero-badge-wrap">
+      <span class="label">Research publication · v1.0 · SIRP / 2026 · Frozen Evidence</span>
+    </div>
+    <h1 class="hero-title">AI Inventory Optimization</h1>
+    <p class="hero-sub">Forecasting accuracy does not necessarily translate into the lowest inventory cost.</p>
+    <p class="hero-desc">A research study comparing 12 forecasting models across M5 and Store demand datasets — from traditional methods to neural approaches.</p>
+    <div class="hero-ctas">
+      <a class="cta-btn primary" href="/lab">Explore the Lab →</a>
+      <a class="cta-btn" href="/research">Read the research →</a>
+      <a class="cta-text" href="#paper">Read the paper →</a>
+    </div>
+
+    <!-- Centered horizontal decision pipeline -->
+    <div class="hero-chain-wrap" aria-label="The chain from forecast to cost">
+      <div class="chain-kicker">Core Decision Pipeline</div>
+      <div class="chain-steps">
+        <span class="chain-step">01 Forecast</span>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <span class="chain-step">02 Model Choice</span>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <span class="chain-step">03 Inventory Policy</span>
+        <span class="chain-arrow" aria-hidden="true">→</span>
+        <span class="chain-step chain-target">04 Cost Outcome</span>
       </div>
-    </header>
+    </div>
+  </header>
 
   <section class="central-finding" id="thesis">
-    <p class="label">The central finding</p>
-    <h2>Forecast quality and inventory economics can point to different winners.</h2>
+    <div class="sec-head-centered">
+      <p class="label">The central finding</p>
+      <h2>Forecast quality and inventory economics can point to different winners.</h2>
+    </div>
     <div class="cf-grid">
       <div class="card cf-col">
         <h3>Forecast quality</h3>
@@ -106,8 +111,10 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
         <div class="cf-row"><span class="cf-ds">Store</span><span class="cf-model">Moving Average · cost <strong>2,084.50</strong></span></div>
       </div>
     </div>
-    <p class="cf-takeaway">The model that forecasts best does not necessarily produce the cheapest inventory decision.</p>
-    <div class="card" style="margin-top: 1.8rem; background: #FAF8F4;">
+    <div class="cf-takeaway-wrap">
+      <p class="cf-takeaway">The model that forecasts best does not necessarily produce the cheapest inventory decision.</p>
+    </div>
+    <div class="card chart-card-centered" style="margin-top: 2rem; background: #FAF8F4;">
       <AccuracyVsCost
         client:visible
         m5Forecast={chartsData.forecast.m5}
@@ -373,57 +380,118 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
 </BaseLayout>
 
 <style>
-  .hero { margin: 2.5rem 0 1.25rem; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
-    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); margin: 0.5rem 0 0.9rem; max-width: 16ch; }
-    .hero-sub { font-size: 1.15rem; font-weight: 600; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 0.5rem; }
-    .hero-desc { color: var(--ink-mute); max-width: var(--measure); margin: 0; }
-    .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-    .hero-flow {
-      width: 100%;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #fbfbfa;
-      padding: 1.5rem 1.75rem 1.75rem;
-      box-shadow: 0 1px 2px rgba(22, 26, 34, 0.05);
-    }
-    .flow-kicker {
-      margin: 0 0 1.3rem; font-family: var(--font-label);
-      font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--ink-mute); text-align: center;
-    }
-    .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-    .flow li { position: relative; margin: 0; padding: 0 0 1.15rem 1.5rem; }
-    .flow li:last-child { padding-bottom: 0; }
-    .flow li::before {
-      content: ""; position: absolute; left: 3px; top: 0.7rem; bottom: -0.12rem;
-      width: 1px; background: var(--line);
-    }
-    .flow li:last-child::before { display: none; }
-    .flow li::after {
-      content: ""; position: absolute; left: 0; top: 0.5rem;
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #fbfbfa; border: 1.5px solid var(--ink-mute);
-    }
-    .flow li:last-child::after { background: var(--ink); border-color: var(--ink); }
-    .flow-node {
-      font-family: var(--font-label); font-size: 0.72rem; font-weight: 600;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute);
-    }
-    .flow-end { color: var(--ink); }
+  /* Centered Hero */
+  .hero-centered {
+    margin: 2rem auto 3rem;
+    text-align: center;
+    max-width: 58rem;
+  }
+  .hero-badge-wrap {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin: 0.5rem auto 1rem;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .hero-sub {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin: 0 auto 0.75rem;
+    line-height: 1.5;
+  }
+  .hero-desc {
+    color: var(--ink-mute);
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 48rem;
+  }
+  .hero-ctas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 1.8rem auto 2.5rem;
+  }
+
+  /* Centered horizontal decision pipeline */
+  .hero-chain-wrap {
+    background: #FAF8F4;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.6rem;
+    margin: 0 auto;
+    max-width: 48rem;
+    box-shadow: 0 1px 3px rgba(22, 26, 34, 0.04);
+  }
+  .chain-kicker {
+    font-family: var(--font-label);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.75rem;
+    text-align: center;
+  }
+  .chain-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+  .chain-step {
+    font-family: var(--font-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: #EDE8DB;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+  }
+  .chain-arrow {
+    color: var(--ink-mute);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .chain-target {
+    background: var(--trad);
+    color: #FAF8F4;
+    border-color: var(--trad);
+  }
+
+  /* Centered Section Headers */
+  .sec-head-centered {
+    text-align: center;
+    margin-bottom: 1.8rem;
+  }
+  .sec-head-centered h2 {
+    margin: 0.3rem auto 0;
+    max-width: 36ch;
+  }
+
   .cta-btn {
     font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.1em;
     text-transform: uppercase; text-decoration: none; color: var(--trad);
-    padding: 0.65rem 1.1rem; border: 1px solid var(--trad); border-radius: var(--radius);
-    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    padding: 0.65rem 1.2rem; border: 1px solid var(--trad); border-radius: var(--radius);
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
-  .cta-btn:hover { background: var(--trad); color: var(--paper); }
-  .cta-btn.primary { background: var(--trad); color: var(--paper); padding: 0.8rem 1.4rem; box-shadow: 0 2px 10px rgba(53, 97, 138, 0.28); }
+  .cta-btn:hover { background: var(--trad); color: var(--paper); transform: translateY(-1px); }
+  .cta-btn.primary { background: var(--trad); color: var(--paper); padding: 0.75rem 1.4rem; box-shadow: 0 2px 10px rgba(53, 97, 138, 0.28); }
   .cta-btn.primary:hover { background: var(--ink); border-color: var(--ink); box-shadow: 0 2px 12px rgba(22, 26, 34, 0.3); }
   .cta-text {
     font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.1em;
     text-transform: uppercase; text-decoration: none; color: var(--trad);
-    padding: 0.65rem 0.1rem; border-bottom: 1px solid var(--trad);
+    padding: 0.65rem 0.3rem; border-bottom: 1px solid var(--trad);
     transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
   .cta-text:hover { color: var(--ink); border-color: var(--ink); }
@@ -435,8 +503,8 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
   .kpi-model { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
   .kpi-winner { font-size: 0.75rem; color: #10b981; text-transform: uppercase; font-family: var(--font-label); letter-spacing: 0.08em; margin-top: 0.15rem; }
 
-  .ladder-fig { margin: 1.25rem 0 0; }
-  .ladder-fig img { max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; background: #fff; }
+  .ladder-fig { margin: 1.5rem auto 0; max-width: 58rem; }
+  .ladder-fig img { max-width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; margin: 0 auto; background: #fff; }
 
   .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
   .stat { margin: 0; display: flex; flex-direction: column; gap: 0.3rem; }
@@ -444,14 +512,14 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
   .stat-value { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   .stat-detail { font-size: 0.85rem; color: var(--ink-soft); }
 
-  .thesis { padding: 2rem 2.25rem; }
+  .thesis { padding: 2.2rem 2.5rem; max-width: var(--prose-max, 48rem); margin: 0 auto; text-align: center; }
   .thesis p { margin: 0; }
-  .thesis .thesis-lead { font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
+  .thesis .thesis-lead { font-size: 1.25rem; font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
   .thesis p + p { margin-top: 0.6rem; }
-  .thesis small { display: block; margin-top: 1rem; color: var(--ink-mute); }
+  .thesis small { display: block; margin-top: 1.2rem; color: var(--ink-mute); }
 
   .pipeline {
-    display: flex; flex-wrap: wrap; align-items: center;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
     font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.1em;
     margin: 1.1rem 0;
   }
@@ -462,33 +530,49 @@ const GRID = 'display:grid; grid-template-columns: repeat(auto-fit, minmax(220px
   .pipe { color: var(--ink-mute); margin: 0 0.45rem; }
 
   .central-finding {
-      margin: 0 0 1.25rem;
-      padding: 2rem 0 2.25rem;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 5.5rem;
-    }
-    .central-finding .label { margin: 0 0 0.5rem; }
-    .central-finding h2 {
-      font-size: clamp(2.125rem, 4.5vw, 2.75rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      max-width: 21ch;
-      margin: 0 0 1.5rem;
-    }
-    .after-finding { margin-top: 1.25rem; }
-    .cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.25rem; }
-  .cf-col { margin: 0; padding: 1.1rem 1.4rem; }
+    margin: 0 0 2rem;
+    padding: 2.5rem 0 2.5rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 5.5rem;
+  }
+  .cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+  .cf-col { margin: 0; padding: 1.2rem 1.5rem; }
   .cf-col h3 { margin: 0 0 0.4rem; font-size: 0.72rem; text-transform: uppercase; font-family: var(--font-label); letter-spacing: 0.14em; color: var(--ink-mute); }
   .cf-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
   .cf-row:last-child { border-bottom: 1px solid var(--line); }
   .cf-ds { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-mute); white-space: nowrap; }
   .cf-model { font-size: 0.92rem; color: var(--ink-soft); }
   .cf-model strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .cf-takeaway { margin: 1.25rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--trad); font-size: 1.05rem; font-weight: 600; color: var(--ink); max-width: var(--measure); }
+  
+  .cf-takeaway-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 1.8rem auto 0;
+  }
+  .cf-takeaway {
+    margin: 0;
+    padding: 0.8rem 1.4rem;
+    border-left: 3px solid var(--trad);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: #EDE8DB;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: var(--prose-max, 48rem);
+    text-align: center;
+  }
+  .chart-card-centered {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-  .connecting-card { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding: 1.6rem 1.75rem; }
-    .connecting-q { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; }
+  .connecting-card {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem;
+    padding: 2rem 2.25rem; max-width: var(--prose-max, 48rem); margin: 0 auto; text-align: center;
+  }
+  .connecting-q { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.015em; }
 
   /* ===== merged research-findings sections ===== */
   .findings-anchor { scroll-margin-top: 5.5rem; }

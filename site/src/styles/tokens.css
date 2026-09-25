@@ -1,27 +1,31 @@
-/* Shared design contract — values transcribed from .impeccable/design.json,
-   the surviving website design-system source of truth. Nothing invented. */
+/* Shared design contract — MASTER.md values transcribed from .impeccable/design.json
+   and MASTER.md (2026-09-06 binding paint contract). */
 :root {
-  --paper: #f4f4f1;
-  --paper-dim: #e6e5e1;
-  --ink: #161a22;
-  --ink-soft: #2a303b;
-  --ink-mute: #5a6270;
-  --line: #d0d1ce;
-  --trad: #35618a;
-  --stat: #27757a;
-  --neural: #5b56a0;
-  --llm: #7a53a6;
-  --inventory: #3d7b55;
-  --uncertainty: #8f5619;
-  --lab-bg: #161a22;
+  --paper: #FAF8F4;
+  --paper-dim: #EDE8DB;
+  --ink: #1E222A;
+  --ink-soft: #4A505C;
+  --ink-mute: #8A8D93;
+  --line: #D8D2C4;
+  --line-strong: #C4BBA8;
+  --trad: #35618A;
+  --trad-bright: #4E7BA8;
+  --stat: #2A9D8F;
+  --neural: #5B56A0;
+  --llm: #7A53A6;
+  --inventory: #3D7B55;
+  --uncertainty: #8F5619;
+  --lab-bg: #161A22;
   --radius: 10px;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-label: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-label: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms;
-  --dur-med: 320ms;
-  --dur-reveal: 700ms;
+  --dur-fast: 140ms;
+  --dur-med: 280ms;
+  --dur-reveal: 600ms;
   --measure: 68ch;
+  --container-max: 76rem;
+  --prose-max: 48rem;
 
   /* 12-Model Data Palette (MASTER.md Section 2) */
   --m-naive: #9D4EDD;
@@ -47,9 +51,18 @@ body {
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
-main { max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
+
+/* Centered global main container */
+main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2.5rem clamp(1.2rem, 3vw, 2.5rem) 6rem;
+  width: 100%;
+}
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.018em; color: var(--ink); }
 .label {
   font-family: var(--font-label);
   font-size: 0.72rem;
@@ -58,37 +71,26 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.015em; }
   color: var(--ink-mute);
 }
 a { color: var(--trad); }
-section { margin: 3.5rem 0; }
+section { margin: 3.5rem 0; scroll-margin-top: 5rem; }
 .prose { max-width: var(--measure); }
+
+/* Elevated cards with subtle genjutsu micro-lift */
 .card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  background: #fbfbfa;
-  box-shadow: 0 1px 2px rgba(22, 26, 34, 0.05), 0 2px 8px rgba(22, 26, 34, 0.05);
+  padding: 1.3rem 1.6rem;
+  background: #FAF8F4;
+  box-shadow: 0 1px 3px rgba(22, 26, 34, 0.04), 0 3px 8px rgba(22, 26, 34, 0.03);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(22, 26, 34, 0.07);
+  border-color: var(--line-strong);
+}
+
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
-.site-nav {
-  display: flex; gap: 1.5rem; align-items: baseline;
-  max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem;
-  border-bottom: 1px solid var(--line);
-}
-.site-nav .brand { font-weight: 700; color: var(--ink); text-decoration: none; margin-right: auto; }
-.site-nav a.navlink {
-  font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.12em;
-  text-decoration: none; color: var(--ink-mute); padding-bottom: 2px;
-  border-bottom: 2px solid transparent;
-}
-.site-nav a.navlink[aria-current="page"] { color: var(--ink); border-bottom-color: var(--trad); }
-footer.site-footer {
-  max-width: 60rem; margin: 0 auto; padding: 2rem 1.25rem 3rem;
-  border-top: 1px solid var(--line); color: var(--ink-mute); font-size: 0.85rem;
-}
-@media (max-width: 40rem) {
-  .site-nav { gap: 1rem; }
-  main { padding-top: 1.25rem; }
-}
+th, td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--line); }
 
 /* Accessibility: skip link and focus visible (WCAG AA & MASTER.md) */
 .skip-link {
@@ -112,15 +114,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   outline-offset: 2px;
 }
 
-/* Widescreen / Full-width layout support */
-main.main-fullwidth {
-  max-width: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 1.5rem clamp(1rem, 2.5vw, 3rem) 4rem;
-}
-.site-nav.fullwidth, footer.site-footer.fullwidth {
-  max-width: 100%;
-  padding-left: clamp(1rem, 2.5vw, 3rem);
-  padding-right: clamp(1rem, 2.5vw, 3rem);
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

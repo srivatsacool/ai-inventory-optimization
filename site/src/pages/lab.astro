@@ -7,7 +7,6 @@ import { STREAMLIT_URL } from '../config.mjs';
   title="Lab"
   section="lab"
   description="Interactive AI Inventory Optimization Lab — from forecasts to shelf decisions. Change demand, run the model ladder, simulate inventory, and see how the winner changes."
-  fullWidth
 >
   <div class="lab-head">
     <p class="label">Interactive / experimental · sandbox results, frozen evidence untouched</p>
@@ -44,14 +43,47 @@ import { STREAMLIT_URL } from '../config.mjs';
     <a class="cta-btn" href="/research">Read the research →</a>
   </div>
 </BaseLayout>
-<style>
-  .lab-head { margin-bottom: 1.4rem; }
-  .lab-head h1 { margin: 0.2rem 0 0.4rem; font-size: clamp(1.8rem, 2.6vw, 2.5rem); }
-  .lab-lede { max-width: 64rem; color: var(--ink-soft); margin: 0; font-size: 1.05rem; }
 
-  .below { margin-top: 3rem; max-width: 64rem; }
-  .interpret-lead { font-size: 1.1rem; font-weight: 600; color: var(--ink-soft); }
-  .interpret-note { color: var(--ink-mute); font-size: 0.92rem; }
+<style>
+  .lab-head {
+    margin-bottom: 1.8rem;
+    text-align: center;
+  }
+  .lab-head h1 {
+    margin: 0.3rem auto 0.6rem;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .lab-lede {
+    max-width: 52rem;
+    color: var(--ink-soft);
+    margin: 0 auto;
+    font-size: 1.08rem;
+    line-height: 1.6;
+  }
+
+  .below {
+    margin: 3.5rem auto 0;
+    max-width: var(--prose-max, 48rem);
+    text-align: center;
+  }
+  .below h2 {
+    margin: 0.3rem 0 1rem;
+  }
+  .below .prose {
+    margin: 0 auto;
+  }
+  .interpret-lead {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .interpret-note {
+    color: var(--ink-mute);
+    font-size: 0.92rem;
+    margin: 1rem auto;
+  }
 
   .cta-btn {
     display: inline-block;
@@ -62,26 +94,31 @@ import { STREAMLIT_URL } from '../config.mjs';
     text-transform: uppercase;
     text-decoration: none;
     color: var(--trad);
-    padding: 0.55rem 1.1rem;
+    padding: 0.6rem 1.25rem;
     border: 1px solid var(--trad);
     border-radius: var(--radius);
-    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
   }
-  .cta-btn:hover { background: var(--trad); color: var(--paper); }
+  .cta-btn:hover {
+    background: var(--trad);
+    color: var(--paper);
+    transform: translateY(-1px);
+  }
 
   .connect {
-    margin: 3rem 0 0;
-    padding: 2rem;
+    margin: 3.5rem auto 0;
+    padding: 2.2rem;
     text-align: center;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: #FAF8F4;
-    max-width: 64rem;
+    max-width: var(--prose-max, 48rem);
+    box-shadow: 0 1px 3px rgba(22, 26, 34, 0.04);
   }
   .connect-q {
     margin: 0 0 0.8rem;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--ink-soft);
+    font-size: 1.15rem;
+    font-weight: 650;
+    color: var(--ink);
   }
 </style>
