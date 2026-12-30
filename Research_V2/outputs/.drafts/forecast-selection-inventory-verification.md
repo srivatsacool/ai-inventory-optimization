@@ -1,0 +1,29 @@
+# Verification log for forecast selection and inventory
+
+29 December 2026 · Feynman verifier role in Codex
+
+The numbers match the [review](../forecast-selection-inventory.md). Direct means the cited URL returned readable text to this check. Extract means the direct open failed in the web tool and publisher search returned relevant text. For Elsevier DOIs, the matching article pages are linked separately. The check covers specific claims and source identities, without replicating experiments or certifying priority. The [research log](forecast-selection-inventory-research-papers.md) uses its own numbering.
+
+| Ref | Source | Access | Evidence and limits |
+|---|---|---|---|
+| [1] | [Ono et al.](https://www.tandfonline.com/doi/full/10.1080/21681015.2026.2750831) | Extract | Ranks M5 forecasts by estimated inventory cost. Reports both cycle service and fill rate. The researcher also read the PDF. Emphasize the difference between measuring service and filtering on achieved service. |
+| [2] | [Theodorou et al.](https://doi.org/10.1016/j.ejor.2024.12.033) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0377221724009755) | Extract | Order-up-to simulation uses quantiles, three service settings, several review periods and explicit ordering costs. The target settings do not prove achieved fill rates. |
+| [3] | [Bruzda et al.](https://onlinelibrary.wiley.com/doi/10.1111/deci.12644) | Extract | Wiley abstract supports periodic base-stock decisions with a long-run fill requirement. Citation year 2025, online 2024. |
+| [4] | [Alshareef](https://www.tandfonline.com/doi/full/10.1080/23311975.2026.2776993) | Extract | M5 California FOODS sample of 500 high-volume series, validation uncertainty and subsequent tests of cost and fill. |
+| [5] | [Ulrich et al.](https://doi.org/10.1016/j.ijforecast.2021.05.010) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0169207021000935) | Extract | The e-grocery classifier uses earlier performance and asymmetric costs. Avoid implying that its labels measure accuracy alone. |
+| [6] | [Ibtasham repository](https://github.com/Ibtasham/M5-decision-centric-forecasting/blob/main/paper/manuscript_src.md) | Direct | Manuscript describes validation selection and 140-day evaluation. Treat as public grey literature. Publication status and numerical results were not independently established. |
+| [7] | [Wang and Petropoulos](https://www.tandfonline.com/doi/full/10.1080/00207543.2016.1167983) | Extract | Selection or combination improved both performance measures in the pharmaceutical case. Researcher also read the university copy. |
+| [8] | [Petropoulos et al.](https://doi.org/10.1016/j.ijforecast.2018.01.004) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0169207018300232) | Extract | The M3 industry simulation reports strong results for combinations. The study used monthly series. |
+| [9] | [Kourentzes et al.](https://doi.org/10.1016/j.ijpe.2019.107597) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0925527319304323) | Extract | UK manufacturing case supports a trade-off from inventory-based parameter fitting. Researcher also checked a manuscript. |
+| [10] | [Zhou et al.](https://arxiv.org/abs/2308.13118) | Direct | arXiv abstract supports optimization of differentiable business proxies during training. |
+| [11] | [Goltsos et al.](https://doi.org/10.1016/j.ejor.2021.07.040) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0377221721006500) | Extract | Review addresses the division between forecasting and inventory control. |
+| [12] | [Teunter et al.](https://doi.org/10.1016/j.ejor.2016.11.017) · [Publisher](https://www.sciencedirect.com/science/article/pii/S0377221716309420) | Extract | Discusses differentiated item targets given an aggregate service goal. |
+| [13] | [Wei et al.](https://arxiv.org/abs/2504.02119) | Direct | arXiv abstract describes language models for time-series model selection. No inference about inventory performance. |
+| [14] | [Duan et al.](https://arxiv.org/abs/2601.00121) | Direct | arXiv abstract compares a direct LLM solver with a hybrid optimization approach. This is adjacent evidence. |
+| [15] | [IJPE](https://www.sciencedirect.com/journal/international-journal-of-production-economics) | Direct | Scope and optional open access price of USD 4,310. Subscription publication carries no publication fee. |
+| [16] | [IJPE authors](https://www.sciencedirect.com/journal/international-journal-of-production-economics/publish/guide-for-authors) | Direct | Double-anonymized review, 250-word maximum abstract, normally 15 printed pages or about 10,000 words. AI disclosure section present. |
+| [17] | [IJF](https://www.sciencedirect.com/journal/international-journal-of-forecasting) | Direct | Empirical evaluation and forecasting applications. Optional open access USD 3,500. Subscription publication carries no publication fee. |
+| [18] | [IJF authors](https://www.sciencedirect.com/journal/international-journal-of-forecasting/publish/guide-for-authors) | Extract | Anonymous manuscript, abstract of 100–150 words, disclosure of overlapping papers and generative AI use, data or access instructions normally expected. |
+| [19] | [EJOR](https://www.sciencedirect.com/journal/european-journal-of-operational-research) | Direct | Methodology and innovative applications. Optional open access USD 3,780. Subscription publication carries no publication fee. Detailed submission instructions remain unchecked. |
+
+All 19 references have corresponding citations. Eight direct opens and eleven matched publisher extracts support the draft’s narrow claims. No source establishes a unique contribution for V2. The journal ranking is an editorial judgment. Optional open access prices exclude taxes and can change. Publication fees and submission charges are distinct.

@@ -1,0 +1,32 @@
+# V2 environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Large binaries and generated artifacts
+weights/
+*.gguf
+runs/
+models/
+forecasts/
+decisions/*/raw_blobs/
+results/
+data/derived/
+*.parquet
+*.feather
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.pkl
+*.joblib
+*.log
+*.tmp
+*.bak
+
+# Keep code, configs, manifests, notebooks, tests, outputs and paper sources trackable.
+# Parent .gitignore ignores *.csv globally; use JSON/YAML/TOML for V2 configs and manifests.
